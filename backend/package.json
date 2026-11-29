@@ -1,0 +1,39 @@
+{
+  "name": "@chronolux/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=../.env src/server.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx --env-file=../.env src/seed.ts",
+    "indexes": "tsx --env-file=../.env src/indexes.ts",
+    "admin": "tsx --env-file=../.env src/bootstrap.ts",
+    "worker": "tsx --env-file=../.env src/jobs/worker.ts",
+    "start": "node --env-file-if-exists=../.env dist/backend/src/server.js",
+    "worker:production": "node --env-file-if-exists=../.env dist/backend/src/jobs/worker.js"
+  },
+  "dependencies": {
+    "@chronolux/shared": "*",
+    "express": "^5.1.0",
+    "mongoose": "^8.19.0",
+    "zod": "^4.6.7",
+    "bcryptjs": "^3.0.2",
+    "jsonwebtoken": "^9.0.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "helmet": "^8.1.0",
+    "express-rate-limit": "^8.1.0",
+    "nodemailer": "^10.6.1",
+    "cloudinary": "^2.7.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.6",
+    "@types/express": "^5.0.5",
+    "@types/cookie-parser": "^1.4.9",
+    "@types/cors": "^2.8.19",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/nodemailer": "^7.0.3"
+  }
+}

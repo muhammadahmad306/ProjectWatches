@@ -1,0 +1,46 @@
+{
+  "name": "chronolux",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "packages/shared"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "npm run build -w packages/shared && concurrently -k -n shared,api,web \"tsc -p packages/shared/tsconfig.json --watch\" \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w packages/shared && npm run build -w backend && npm run build -w frontend",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p tsconfig.tests.json",
+    "lint": "eslint frontend/src backend/src packages/shared/src tests",
+    "test": "npm run build -w packages/shared && vitest run",
+    "test:e2e": "playwright test",
+    "seed": "npm run build -w packages/shared && npm run seed -w backend",
+    "db:indexes": "npm run indexes -w backend",
+    "admin:bootstrap": "npm run admin -w backend",
+    "worker": "npm run worker -w backend",
+    "db:start": "bash scripts/mongo-start.sh",
+    "setup:env": "node scripts/setup-env.mjs",
+    "format": "prettier --write frontend/src backend/src packages/shared/src tests *.json *.ts eslint.config.js",
+    "docs:api": "node scripts/openapi.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^22.19.0",
+    "@types/smtp-server": "^3.5.13",
+    "@types/supertest": "^6.0.3",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.0",
+    "prettier": "^3.10.1",
+    "smtp-server": "^3.21.7",
+    "supertest": "^7.1.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vitest": "^5.1.2"
+  }
+}
